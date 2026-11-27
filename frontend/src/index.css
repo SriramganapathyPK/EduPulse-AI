@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :root {
+    --sidebar-w: 260px;
+    --sidebar-collapsed: 72px;
+    --header-h: 64px;
+  }
+}
+
+@layer utilities {
+  .sidebar-width { width: var(--sidebar-w); }
+  .sidebar-collapsed-width { width: var(--sidebar-collapsed); }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-indigo-400;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply bg-white/80 dark:bg-navy-900/80 backdrop-blur-sm border border-white/60 dark:border-navy-700/60;
+  }
+
+  /* Premium card hover */
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  /* Skeleton pulse */
+  .skeleton {
+    @apply bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-navy-800 dark:via-navy-700 dark:to-navy-800;
+    background-size: 200% 100%;
+    animation: skeleton-sweep 1.5s ease-in-out infinite;
+  }
+
+  /* Animated gradient border on active nav */
+  .nav-active-glow {
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.4), 0 2px 12px rgba(124, 58, 237, 0.2);
+  }
+}
+
+@keyframes skeleton-sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up { animation: fadeUp 0.4s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.25s ease-out both; }
+.anim-delay-100 { animation-delay: 0.1s; }
+.anim-delay-200 { animation-delay: 0.2s; }
+.anim-delay-300 { animation-delay: 0.3s; }
+.anim-delay-400 { animation-delay: 0.4s; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.55); }
+
+/* Chart tooltip dark override */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  border-radius: 10px !important;
+}
+
+/* Sidebar transition */
+.sidebar-transition { transition: width 220ms cubic-bezier(0.4,0,0.2,1); }
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.7);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
